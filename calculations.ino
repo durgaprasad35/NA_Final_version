@@ -200,12 +200,11 @@ void calc_equivalentResistance()
         currentScreen = SCREEN_MESSAGE;
         return;
     }
-    else if(calculationStep == 1)
+    else if(calculationStep == 2 || calculationStep == 3)
     {
         // Next resistance value received after choosing series/parallel
         float r_next = inputValues[inputCount - 1];
 
-        // The choice was stored in calculationStep (2=series, 3=parallel)
         if(calculationStep == 2)
         {
             eq_res = series(eq_res, r_next);
@@ -463,7 +462,7 @@ void calc_inductorEquivalent()
         currentScreen = SCREEN_MESSAGE;
         return;
     }
-    else if(calculationStep == 1)
+    else if(calculationStep == 2 || calculationStep == 3)
     {
         float L_next = inputValues[inputCount - 1];
 
@@ -497,7 +496,7 @@ void calc_capacitorEquivalent()
         currentScreen = SCREEN_MESSAGE;
         return;
     }
-    else if(calculationStep == 1)
+    else if(calculationStep == 2 || calculationStep == 3)
     {
         float C_next = inputValues[inputCount - 1];
 

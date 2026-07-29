@@ -13,7 +13,7 @@ void handleMenu()
 
     switch(key)
     {
-        case '8':
+        case '2':
 
             switch(currentMenu)
             {
@@ -40,7 +40,7 @@ void handleMenu()
 
             break;
 
-        case '2':
+        case '8':
 
             switch(currentMenu)
             {
@@ -113,7 +113,6 @@ void handleMessage()
             // Choice screen: 8=Series, 2=Parallel
             if(key == '8')
             {
-                // Series chosen
                 calculationStep = 2;
                 inputLabels[inputCount] = "Enter next R (Ohm)";
                 if(currentCalculation == CALC_INDUCTOR_EQ)
@@ -124,7 +123,6 @@ void handleMessage()
             }
             else if(key == '2')
             {
-                // Parallel chosen
                 calculationStep = 3;
                 inputLabels[inputCount] = "Enter next R (Ohm)";
                 if(currentCalculation == CALC_INDUCTOR_EQ)
@@ -139,13 +137,11 @@ void handleMessage()
             // Continue screen: 8=Yes, 2=No
             if(key == '8')
             {
-                // Yes, add another
                 calculationStep = 1;
                 drawMessageBox("CHOICE", "8=Series 2=Parallel");
             }
             else if(key == '2')
             {
-                // No, finish
                 String unit = "Ohm";
                 String label = "Req";
                 if(currentCalculation == CALC_INDUCTOR_EQ)
@@ -167,7 +163,6 @@ void handleMessage()
     }
     else
     {
-        // Generic message box - any key returns to menu
         if(key != '\0')
         {
             currentScreen = SCREEN_MENU;

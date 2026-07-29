@@ -49,6 +49,13 @@ void drawHeader(const char* title)
     u8g2.setDrawColor(1);
 }
 
+void drawCompactHeader(const char* title)
+{
+    beginScreen();
+    drawHeader(title);
+}
+
+
 void drawHeader(String title)
 {
     drawHeader(title.c_str());
@@ -57,15 +64,15 @@ void drawHeader(String title)
 /******************** DRAW FOOTER *************************/
 void drawFooter(String left, String right)
 {
-    u8g2.drawHLine(0, 54, 128);
+    u8g2.drawHLine(0, 50, 128);
 
     u8g2.setFont(u8g2_font_5x8_tf);
 
-    u8g2.drawStr(3, 62, left.c_str());
+    u8g2.drawStr(3, 58, left.c_str());
 
     int w = u8g2.getStrWidth(right.c_str());
 
-    u8g2.drawStr(125 - w, 62, right.c_str());
+    u8g2.drawStr(125 - w, 58, right.c_str());
 }
 
 /******************** CENTERED TEXT ***********************/

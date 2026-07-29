@@ -75,24 +75,39 @@ void drawMenu(String title, const char *items[], int itemCount, int selected)
 
     u8g2.setFont(u8g2_font_6x12_tf);
 
-    int y = 22;
+    int startY = 20;
+    int lineGap = 9;
+    int maxVisible = 5;
 
-    for (int i = 0; i < itemCount; i++)
+    int firstVisible = 0;
+    if (selected >= maxVisible)
     {
-        if (i == selected)
+        firstVisible = selected - maxVisible + 1;
+    }
+
+    int visibleCount = min(itemCount, maxVisible);
+    int y = startY;
+
+    for (int i = 0; i < visibleCount; i++)
+    {
+        int index = firstVisible + i;
+        if (index >= itemCount)
+            break;
+
+        if (index == selected)
         {
-            u8g2.drawBox(4, y - 9, 120, 12);
+            u8g2.drawBox(4, y - 8, 120, 10);
             u8g2.setDrawColor(0);
             u8g2.drawStr(8, y, ">");
-            u8g2.drawStr(18, y, items[i]);
+            u8g2.drawStr(18, y, items[index]);
             u8g2.setDrawColor(1);
         }
         else
         {
-            u8g2.drawStr(18, y, items[i]);
+            u8g2.drawStr(18, y, items[index]);
         }
 
-        y += 11;
+        y += lineGap;
     }
 
     drawFooter("2/8 Move", "# Select");

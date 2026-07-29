@@ -42,6 +42,7 @@ extern int calculationStep;
 extern float inputValues[10];
 extern int inputCount;
 extern String inputLabels[10];
+extern float eq_res;
 
 //============================
 // Function Declarations
