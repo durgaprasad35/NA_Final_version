@@ -33,7 +33,7 @@ void drawFrame()
 }
 
 /******************** DRAW HEADER *************************/
-void drawHeader(String title)
+void drawHeader(const char* title)
 {
     u8g2.setDrawColor(1);
 
@@ -42,11 +42,16 @@ void drawHeader(String title)
     u8g2.setDrawColor(0);
     u8g2.setFont(u8g2_font_6x12_tf);
 
-    int w = u8g2.getStrWidth(title.c_str());
+    int w = u8g2.getStrWidth(title);
 
-    u8g2.drawStr((128 - w) / 2, 11, title.c_str());
+    u8g2.drawStr((128 - w) / 2, 11, title);
 
     u8g2.setDrawColor(1);
+}
+
+void drawHeader(String title)
+{
+    drawHeader(title.c_str());
 }
 
 /******************** DRAW FOOTER *************************/
@@ -117,6 +122,30 @@ void drawResultBox(String title,
     u8g2.setFont(u8g2_font_logisoso20_tf);
 
     String txt = value + " " + unit;
+
+    int w = u8g2.getStrWidth(txt.c_str());
+
+    u8g2.drawStr((128 - w) / 2, 50, txt.c_str());
+
+    endScreen();
+}
+
+// Overloaded version for calculations (label, float value, unit)
+void drawResultBox(String label, float value, String unit)
+{
+    beginScreen();
+
+    drawHeader("RESULT");
+
+    u8g2.setFont(u8g2_font_6x12_tf);
+
+    u8g2.drawStr(8, 26, label.c_str());
+
+    u8g2.setFont(u8g2_font_logisoso20_tf);
+
+    char buffer[32];
+    dtostrf(value, 0, 2, buffer);
+    String txt = String(buffer) + " " + unit;
 
     int w = u8g2.getStrWidth(txt.c_str());
 

@@ -1,15 +1,16 @@
 #include "MenuEngine.h"
+#include "StateEngine.h"
+#include "CalculationEngine.h"
 
 // MAIN MENU 
 
 const char *mainMenuItems[] =
 {
-    "Theorems", 
-    "EquivalentResistance"
+    "Theorems",
     "Laws",
     "DC Network",
     "AC Network",
-    "Settings", 
+    "Settings",
     "About"
 }; 
 
@@ -22,12 +23,11 @@ int mainMenuSelected = 0;
 // THEOREM MENU
 const char *theoremItems[] =
 {
-    "Ohm's Law",
-    "Voltage Divider",
-    "Current Divider",
+    "Eq Resistance",
     "Thevenin",
     "Norton",
-    "Super position",
+    "Max Power",
+    "Superposition",
     "Back"
 }; 
 const char *lawItems[] =
@@ -42,23 +42,21 @@ const int LAW_MENU_COUNT = 3;
 int lawSelected = 0;  
 const char *networkItems[] =
 {
-    "Series",
-    "Parallel",
-    "Star-Delta",
-    "Delta-Star",
+    "Inductor Eq",
+    "Capacitor Eq",
     "Back"
 };
 
-const int NETWORK_MENU_COUNT = 5;
+const int NETWORK_MENU_COUNT = 3;
 
 int networkSelected = 0; 
 
 const char *acItems[] =
 {
+    "Inductive XL",
+    "Capacitive XC",
     "Impedance",
-    "Reactance",
-    "Power",
-    "Power Factor",
+    "Resonance",
     "Back"
 };
 
@@ -160,20 +158,35 @@ void selectMenu()
 
         case MENU_THEOREMS:
 
-    Serial.println("Inside THEOREM menu");
-    Serial.print("Selected = ");
-    Serial.println(theoremSelected);
-
     switch(theoremSelected)
     {
-        case 5:
-            Serial.println("Back pressed");
-            currentMenu = MENU_MAIN;
+        case 0:
+            startCalculation(CALC_EQ_RESISTANCE);
+            currentScreen = SCREEN_INPUT;
             break;
 
-        default:
-            Serial.println("Changing screen to INPUT");
+        case 1:
+            startCalculation(CALC_THEVENIN);
             currentScreen = SCREEN_INPUT;
+            break;
+
+        case 2:
+            startCalculation(CALC_NORTON);
+            currentScreen = SCREEN_INPUT;
+            break;
+
+        case 3:
+            startCalculation(CALC_MAX_POWER);
+            currentScreen = SCREEN_INPUT;
+            break;
+
+        case 4:
+            startCalculation(CALC_SUPERPOSITION);
+            currentScreen = SCREEN_INPUT;
+            break;
+
+        case 5:
+            currentMenu = MENU_MAIN;
             break;
     }
 
@@ -187,15 +200,18 @@ void selectMenu()
 
             switch(lawSelected)
             {
-                case 2:
-                    currentMenu = MENU_MAIN;
+                case 0:
+                    startCalculation(CALC_KCL);
+                    currentScreen = SCREEN_INPUT;
                     break;
 
-                default:
-                    drawMessageBox(
-                        "LAW",
-                        lawItems[lawSelected]
-                    );
+                case 1:
+                    startCalculation(CALC_KVL);
+                    currentScreen = SCREEN_INPUT;
+                    break;
+
+                case 2:
+                    currentMenu = MENU_MAIN;
                     break;
             }
 
@@ -209,15 +225,18 @@ void selectMenu()
 
             switch(networkSelected)
             {
-                case 4:
-                    currentMenu = MENU_MAIN;
+                case 0:
+                    startCalculation(CALC_INDUCTOR_EQ);
+                    currentScreen = SCREEN_INPUT;
                     break;
 
-                default:
-                    drawMessageBox(
-                        "DC NETWORK",
-                        networkItems[networkSelected]
-                    );
+                case 1:
+                    startCalculation(CALC_CAPACITOR_EQ);
+                    currentScreen = SCREEN_INPUT;
+                    break;
+
+                case 2:
+                    currentMenu = MENU_MAIN;
                     break;
             }
 
@@ -231,15 +250,28 @@ void selectMenu()
 
             switch(acSelected)
             {
-                case 4:
-                    currentMenu = MENU_MAIN;
+                case 0:
+                    startCalculation(CALC_INDUCTIVE_XL);
+                    currentScreen = SCREEN_INPUT;
                     break;
 
-                default:
-                    drawMessageBox(
-                        "AC NETWORK",
-                        acItems[acSelected]
-                    );
+                case 1:
+                    startCalculation(CALC_CAPACITIVE_XC);
+                    currentScreen = SCREEN_INPUT;
+                    break;
+
+                case 2:
+                    startCalculation(CALC_IMPEDANCE);
+                    currentScreen = SCREEN_INPUT;
+                    break;
+
+                case 3:
+                    startCalculation(CALC_RESONANCE);
+                    currentScreen = SCREEN_INPUT;
+                    break;
+
+                case 4:
+                    currentMenu = MENU_MAIN;
                     break;
             }
 

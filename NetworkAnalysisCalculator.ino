@@ -16,8 +16,9 @@
 #include <Wire.h>
 #include <U8g2lib.h>
 #include <Keypad.h>
-#include "MenuEngine.h" 
+#include "MenuEngine.h"
 #include "StateEngine.h"
+#include "CalculationEngine.h"
 /*****************************************************************
  * OLED CONFIGURATION
  *****************************************************************/
