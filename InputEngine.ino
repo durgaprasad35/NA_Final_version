@@ -2,7 +2,7 @@
 
 String inputBuffer = "";
 
-float getFloatInput(const char *title, const char *unit)
+float getFloatInput(String title, String unit)
 {
     inputBuffer = "";
 
@@ -11,7 +11,7 @@ float getFloatInput(const char *title, const char *unit)
         // Draw Screen
         beginScreen();
 
-        drawHeader(title);
+        drawHeader(title.c_str());
 
         u8g2.setFont(u8g2_font_logisoso20_tf);
         u8g2.drawStr(5,40,inputBuffer.c_str());
