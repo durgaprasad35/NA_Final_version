@@ -19,6 +19,7 @@ String inputLabels[10];
 
 // Calculation-specific variables
 float eq_res = 0;
+float lastCalculatorResult = 0.0;  // Stores result for calculator continuation
 float total_sum = 0;
 int num_inputs = 0;
 int inputs_received = 0;
@@ -104,6 +105,64 @@ void startCalculation(CalculationID calcID)
             inputLabels[1] = "C (Farad)";
             break;
 
+        case CALC_ADD:
+            if(isCalculatorContinue)
+            {
+                inputLabels[0] = "Second Number";
+                inputValues[0] = calculatorResult;  // Use stored result as first number
+                inputCount = 1;  // Start at 1 so next input goes to inputValues[1]
+            }
+            else
+            {
+                inputLabels[0] = "First Number";
+                inputLabels[1] = "Second Number";
+            }
+            break;
+
+        case CALC_SUBTRACT:
+            if(isCalculatorContinue)
+            {
+                inputLabels[0] = "Second Number";
+                inputValues[0] = calculatorResult;  // Use stored result as first number
+                inputCount = 1;  // Start at 1 so next input goes to inputValues[1]
+            }
+            else
+            {
+                inputLabels[0] = "First Number";
+                inputLabels[1] = "Second Number";
+            }
+            break;
+
+        case CALC_MULTIPLY:
+            if(isCalculatorContinue)
+            {
+                inputLabels[0] = "Second Number";
+                inputValues[0] = calculatorResult;  // Use stored result as first number
+                inputCount = 1;  // Start at 1 so next input goes to inputValues[1]
+            }
+            else
+            {
+                inputLabels[0] = "First Number";
+                inputLabels[1] = "Second Number";
+            }
+            break;
+
+        case CALC_DIVIDE:
+            if(isCalculatorContinue)
+            {
+                inputLabels[0] = "Second Number";
+                inputValues[0] = calculatorResult;  // Use stored result as first number
+                inputCount = 1;  // Start at 1 so next input goes to inputValues[1]
+            }
+            else
+            {
+                inputLabels[0] = "First Number";
+                inputLabels[1] = "Second Number";
+            }
+            break;
+            break;
+
+
         default:
             break;
     }
@@ -165,6 +224,22 @@ void processCalculationInput(float value)
 
         case CALC_RESONANCE:
             calc_resonance();
+            break;
+
+        case CALC_ADD:
+            calc_add();
+            break;
+
+        case CALC_SUBTRACT:
+            calc_subtract();
+            break;
+
+        case CALC_MULTIPLY:
+            calc_multiply();
+            break;
+
+        case CALC_DIVIDE:
+            calc_divide();
             break;
 
         default:
@@ -621,4 +696,110 @@ void calc_resonance()
 
     currentScreen = SCREEN_MENU;
     resetCalculation();
+}
+
+//============================
+// BASIC CALCULATOR FUNCTIONS
+//============================
+
+void calc_add()
+{
+    // In continuation mode, inputCount starts at 1 and we need 2 total
+    // In normal mode, inputCount starts at 0 and we need 2 total
+    int required = 2;
+    
+    if(inputCount < required)
+    {
+        currentScreen = SCREEN_INPUT;
+        return;
+    }
+
+    float num1 = inputValues[0];
+    float num2 = inputValues[1];
+    float result = num1 + num2;
+    lastCalculatorResult = result;  // Store for continuation
+
+    drawResultBox("Result", result, "");
+    delay(2000);
+
+    // Ask user to continue or exit
+    drawMessageBox("CONTINUE?", "8=Yes 2=No");
+    calculationStep = 10;  // Flag for waiting on continue response
+    currentScreen = SCREEN_MESSAGE;
+}
+
+void calc_subtract()
+{
+    if(inputCount < 2)
+    {
+        currentScreen = SCREEN_INPUT;
+        return;
+    }
+
+    float num1 = inputValues[0];
+    float num2 = inputValues[1];
+    float result = num1 - num2;
+    lastCalculatorResult = result;  // Store for continuation
+
+    drawResultBox("Result", result, "");
+    delay(2000);
+
+    // Ask user to continue or exit
+    drawMessageBox("CONTINUE?", "8=Yes 2=No");
+    calculationStep = 10;  // Flag for waiting on continue response
+    currentScreen = SCREEN_MESSAGE;
+}
+
+void calc_multiply()
+{
+    if(inputCount < 2)
+    {
+        currentScreen = SCREEN_INPUT;
+        return;
+    }
+
+    float num1 = inputValues[0];
+    float num2 = inputValues[1];
+    float result = num1 * num2;
+    lastCalculatorResult = result;  // Store for continuation
+
+    drawResultBox("Result", result, "");
+    delay(2000);
+
+    // Ask user to continue or exit
+    drawMessageBox("CONTINUE?", "8=Yes 2=No");
+    calculationStep = 10;  // Flag for waiting on continue response
+    currentScreen = SCREEN_MESSAGE;
+}
+
+void calc_divide()
+{
+    if(inputCount < 2)
+    {
+        currentScreen = SCREEN_INPUT;
+        return;
+    }
+
+    float num1 = inputValues[0];
+    float num2 = inputValues[1];
+
+    if(isCloseToZero(num2))
+    {
+        drawMessageBox("ERROR", "Cannot divide by 0");
+        delay(2000);
+        currentScreen = SCREEN_MENU;
+        resetCalculation();
+        return;
+    }
+
+    float result = num1 / num2;
+    lastCalculatorResult = result;  // Store for continuation
+
+    drawResultBox("Result", result, "");
+    delay(2000);
+
+    // Ask user to continue or exit
+    drawMessageBox("CONTINUE?", "8=Yes 2=No");
+    calculationStep = 10;  // Flag for waiting on continue response
+    currentScreen = SCREEN_MESSAGE;
 }

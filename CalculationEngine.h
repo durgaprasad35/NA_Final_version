@@ -28,6 +28,12 @@ enum CalculationID
     CALC_IMPEDANCE,
     CALC_RESONANCE,
 
+    // Basic Calculator
+    CALC_ADD,
+    CALC_SUBTRACT,
+    CALC_MULTIPLY,
+    CALC_DIVIDE,
+
     CALC_NONE
 };
 
@@ -43,6 +49,7 @@ extern float inputValues[10];
 extern int inputCount;
 extern String inputLabels[10];
 extern float eq_res;
+extern float lastCalculatorResult;  // Stores result for calculator continuation
 
 //============================
 // Function Declarations
@@ -67,5 +74,11 @@ void calc_inductiveReactance();
 void calc_capacitiveReactance();
 void calc_impedance();
 void calc_resonance();
+
+// Basic Calculator functions
+void calc_add();
+void calc_subtract();
+void calc_multiply();
+void calc_divide();
 
 #endif

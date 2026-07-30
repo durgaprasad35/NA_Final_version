@@ -5,6 +5,11 @@
 
 ScreenState currentScreen = SCREEN_MENU;
 
+// Calculator continuation tracking
+float calculatorResult = 0.0;
+boolean isCalculatorContinue = false;
+CalculationID calculatorOperationType = CALC_ADD;
+
 void handleMenu()
 {
     showCurrentMenu();
@@ -36,6 +41,14 @@ void handleMenu()
                 case MENU_AC:
                     menuUp(acSelected, AC_MENU_COUNT);
                     break;
+
+                case MENU_CALCULATOR:
+                    menuUp(calcSelected, CALC_MENU_COUNT);
+                    break;
+
+                case MENU_CALC_OPERATION:
+                    menuUp(calcOperationSelected, CALC_OPERATION_MENU_COUNT);
+                    break;
             }
 
             break;
@@ -62,6 +75,14 @@ void handleMenu()
 
                 case MENU_AC:
                     menuDown(acSelected, AC_MENU_COUNT);
+                    break;
+
+                case MENU_CALCULATOR:
+                    menuDown(calcSelected, CALC_MENU_COUNT);
+                    break;
+
+                case MENU_CALC_OPERATION:
+                    menuDown(calcOperationSelected, CALC_OPERATION_MENU_COUNT);
                     break;
             }
 
@@ -102,6 +123,35 @@ void handleMessage()
 {
     // Wait for user key press to handle message screens
     char key = readKey();
+
+    // Handle calculator continue/terminate prompt (calculationStep == 10)
+    if(calculationStep == 10 && (currentCalculation == CALC_ADD || 
+                                   currentCalculation == CALC_SUBTRACT ||
+                                   currentCalculation == CALC_MULTIPLY ||
+                                   currentCalculation == CALC_DIVIDE))
+    {
+        if(key == '8')
+        {
+            // User wants to continue - store result and show operation menu
+            calculatorResult = lastCalculatorResult;  // Use the stored result
+            isCalculatorContinue = true;
+            inputCount = 0;
+            calculationStep = 0;
+            currentCalculation = CALC_ADD;  // Reset for next operation
+            currentMenu = MENU_CALC_OPERATION;  // Show operation selection
+            calcOperationSelected = 0;  // Reset operation menu selection
+            currentScreen = SCREEN_MENU;
+        }
+        else if(key == '2')
+        {
+            // User wants to terminate
+            currentScreen = SCREEN_MENU;
+            isCalculatorContinue = false;
+            calculatorResult = 0.0;
+            resetCalculation();
+        }
+        return;
+    }
 
     // Handle choice screens for equivalent resistance/inductor/capacitor
     if(currentCalculation == CALC_EQ_RESISTANCE ||

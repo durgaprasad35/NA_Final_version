@@ -1,6 +1,8 @@
 #ifndef STATE_ENGINE_H
 #define STATE_ENGINE_H
 
+#include "CalculationEngine.h"
+
 enum ScreenState
 {
     SCREEN_MENU,
@@ -10,6 +12,11 @@ enum ScreenState
 };
 
 extern ScreenState currentScreen;
+
+// Calculator continuation tracking
+extern float calculatorResult;
+extern boolean isCalculatorContinue;
+extern CalculationID calculatorOperationType;
 
 void handleMenu();
 void handleInput();
